@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Keep Leaflet controls cleanly under fixed navbar & bottom sheet */
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 400;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  background: #e2e8f0;
+}
+
+/* Clean custom divIcon reset */
+.bus-marker-icon,
+.stop-marker-icon {
+  background: transparent;
+  border: none;
+}
+
+@keyframes bus-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.35;
+  }
+}
+
+.bus-pulse-ring {
+  animation: bus-pulse 2s ease-in-out infinite;
+}
